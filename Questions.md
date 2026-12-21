@@ -1,0 +1,21 @@
+## EY india ###
+
+how transformer converts text into vectors?
+
+query is taking 20 ms , i want to make it 2 ms .. how to reduce latency?
+
+which models is used for embedding?
+
+how we are deploying the code to production?
+
+user is uploading huge data , retrivel is taking time how to fix the retrival?
+
+
+how we will evaluate rag chat bot(RAGAS, DEEPEVAL) 
+
+monitoring tools for production
+
+Which chunking strategy you are using ?
+
+
+
