@@ -27,3 +27,8 @@ from youtube interview question and answers
 https://raffeemdai.github.io/REAL_INTERVIEW_BYME/RAG_Interview_QA
 
 https://raffeemdai.github.io/REAL_INTERVIEW_BYME/RAG_Evaluation_Guide.html
+
+
+source : https://www.youtube.com/watch?v=5yGrf1SStWc&list=PLVd0aIUhoB2Q&index=3
+
+https://raffeemdai.github.io/REAL_INTERVIEW_BYME/RAG_production_monitoring.html
