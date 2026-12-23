@@ -21,3 +21,7 @@ Which chunking strategy you are using ?
 which agent application  worked on ?
 
 
+--
+from youtube interview question and answers
+
+https://raffeemdai.github.io/REAL_INTERVIEW_BYME/RAG_Interview_QA
