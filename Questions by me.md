@@ -32,9 +32,11 @@ https://raffeemdai.github.io/REAL_INTERVIEW_BYME/RAG_Evaluation_Guide.html
 source : https://www.youtube.com/watch?v=5yGrf1SStWc&list=PLVd0aIUhoB2Q&index=3
 
 
+https://raffeemdai.github.io/REAL_INTERVIEW_BYME/RAG_production_monitoring.html
+
+
 ## snowflake genai
 
 
 https://raffeemdai.github.io/REAL_INTERVIEW_BYME/Snowflake_Cortex_AI_Study_Guide.html
 
-https://raffeemdai.github.io/REAL_INTERVIEW_BYME/RAG_production_monitoring.html
