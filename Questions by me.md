@@ -40,3 +40,13 @@ https://raffeemdai.github.io/REAL_INTERVIEW_BYME/RAG_production_monitoring.html
 
 https://raffeemdai.github.io/REAL_INTERVIEW_BYME/Snowflake_Cortex_AI_Study_Guide.html
 
+
+
+### Snowflake genai Projects
+
+
+https://raffeemdai.github.io/REAL_INTERVIEW_BYME/Nestle_NesGPT_NesQuery_Interview_Guide.html
+
+
+
+https://raffeemdai.github.io/REAL_INTERVIEW_BYME/AskWM_Snowflake_Cortex_Interview_Guide.html
