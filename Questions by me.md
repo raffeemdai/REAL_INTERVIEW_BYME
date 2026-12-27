@@ -50,3 +50,17 @@ https://raffeemdai.github.io/REAL_INTERVIEW_BYME/Nestle_NesGPT_NesQuery_Intervie
 
 
 https://raffeemdai.github.io/REAL_INTERVIEW_BYME/AskWM_Snowflake_Cortex_Interview_Guide.html
+
+
+
+## RAG deploymment using azure devops
+
+
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/c1518b64-4842-4672-b8e8-6f2dea768e9a" />
+
+
+We developed our RAG application using Python, FastAPI and LangChain. We maintain the source code in Azure Repos. Whenever developers merge code into the main branch, Azure DevOps triggers the CI pipeline to build and test the application.
+
+After successful testing, we build a Docker image and push it to Azure Container Registry. The CD pipeline deploys the image to Azure App Service or AKS.
+
+Our application connects to Azure AI Search for vector retrieval and Azure OpenAI for response generation. We use Azure Key Vault for secrets and Application Insights for monitoring.
