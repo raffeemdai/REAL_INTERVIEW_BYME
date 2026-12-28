@@ -35,7 +35,7 @@ source : https://www.youtube.com/watch?v=5yGrf1SStWc&list=PLVd0aIUhoB2Q&index=3
 https://raffeemdai.github.io/REAL_INTERVIEW_BYME/RAG_production_monitoring.html
 
 
-### genai interview questions
+### genai interview questions  Cognizant 
 Interview Questions cognizant
 
 * Explain your project architecture.
@@ -147,7 +147,7 @@ How do you reduce latency?	Caching, parallel retrieval, reranking
 
 How do you handle conversation history?	Cosmos DB and session IDs
 
-## Interview Questions
+## Interview Questions DElloite
 
 **1. PDF Processing & Document Intelligence**
 1. What are the alternatives to Docling for PDF document extraction?
