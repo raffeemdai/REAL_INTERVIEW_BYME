@@ -94,7 +94,7 @@ NES-- TEXTTO SQL
  3. performnace issue  while queryinng data
  4. after moved to prod its slow
  
- 5.
+ 5. how to set up guardrails in cortex
  
  
  
