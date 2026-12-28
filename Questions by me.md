@@ -96,7 +96,7 @@ NES-- TEXTTO SQL
  
  5. how to set up guardrails in cortex
  
- 
+ 6. my thought ..can we implemnet sematic caching using redis ? it improves perfomance
  
  
  
