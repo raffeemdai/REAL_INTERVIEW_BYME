@@ -150,6 +150,7 @@ How do you handle conversation history?	Cosmos DB and session IDs
 ## Interview Questions DElloite
 
 **1. PDF Processing & Document Intelligence**
+
 1. What are the alternatives to Docling for PDF document extraction?
 2. How would you compare different PDF extraction tools based on performance?
 3. How do you extract complete information from a PDF before ingestion?
@@ -204,6 +205,260 @@ Follow-up discussions:
 - Explain `Counter.most_common(k)`.
 - Explain time and space complexity.
 - How would you handle words with equal frequencies?
+
+## another interview 
+1. Infosys – GenAI / Agentic AI
+Recent post
+
+Candidate: Hari Krishna
+
+Topics asked:
+- Explain a fraud detection project and its evolution to Agentic AI.
+- Multi-agent communication failure: why is the synthesis agent not receiving data?
+- Can RAG work without an LLM?
+- Different prompting techniques.
+- How do you control LLM outputs?
+Open original LinkedIn post
+2. LTIMindtree – GenAI Engineer
+
+Candidate/post: Chandra Sekhar
+
+Topics asked:
+- End-to-end RAG architecture.
+- Chunk size and overlap.
+- Embedding model selection.
+- FAISS vs Chroma vs Pinecone.
+- Recall@K and MRR.
+- Prompt chaining vs agents.
+- Reducing hallucinations.
+- Deployment, latency and cost per query.
+Open LinkedIn post
+3. EY – Senior GenAI Engineer
+
+Candidate/post: Akhila G
+
+Topics asked:
+- FastAPI vs Flask.
+- Python decorators.
+- Secure API keys and authentication.
+- LangChain vs LangGraph.
+- Updating documents in vector databases.
+- RAG evaluation.
+- Agentic AI implementation.
+- Python coding: remove duplicates from a list.
+Open LinkedIn post
+4. Agentic AI / FDE – 18 Interview Questions
+
+Candidate: Saurabh Jayant J.
+
+Topics asked:
+- How to update one chunk among one million records?
+- How to reduce agent response latency?
+- How do LangGraph nodes work?
+- Hybrid search vs semantic search.
+- Multi-agent communication.
+- PGVector selection.
+- Short-term vs long-term memory.
+- Production deployment and scaling.
+Open LinkedIn profile and post
+5. GenAI Engineer – Production-oriented interview
+
+Candidate: Sanidhya Charan Srivastava
+
+Topics asked:
+- Embeddings and similarity metrics.
+- Debugging irrelevant RAG retrieval.
+- Vector search vs keyword search.
+- Chunking strategy.
+- Conversation memory.
+- Production monitoring.
+- Inconsistent answers after deployment.
+
+Interview experience — GenAI Engineer, Accenture (3–5 years)
+
+Three rounds, 21 questions, as reported by a candidate. Here is what to prepare for.
+
+Round 1 — Technical: Python, ML & GenAI
+- Traditional ML vs Deep Learning
+- Types of ML algorithms
+- How Transformers work, and why attention matters
+- Fine-tuning vs RAG: when to choose each
+- The complete lifecycle of a RAG pipeline
+- Document chunking and embedding generation
+- A GenAI project implemented end-to-end
+
+Round 2 — Advanced GenAI & System Design
+- Designing an enterprise-grade RAG application
+- Vector vs keyword vs hybrid search
+- Evaluating RAG performance
+- What causes hallucinations, and how to reduce them
+- Conversational memory in an LLM application
+- Building an AI agent with LangGraph
+- API failures, retries, latency and token limits in production
+- Protecting an enterprise GenAI app against prompt injection
+
+Round 3 — Managerial & HR
+- A challenging AI project
+- How you debug complex technical problems
+- Why Accenture
+- Short-term and long-term career goals
+- Current CTC and salary expectations
+- Notice period and earliest joining date
+
+PwC GenAI Engineer Interview Experience | 3 Rounds & Important Questions
+
+Preparing for a Generative AI Engineer role at PwC? Here's an interview experience shared by a candidate that can help you prepare.
+
+The process consisted of 3 rounds, focusing on Python, AI Agents, RAG, LLM evaluation, and real-world problem-solving.
+
+𝗥𝗼𝘂𝗻𝗱 𝟭: 𝗢𝗻𝗹𝗶𝗻𝗲 𝗮𝘀𝘀𝗲𝘀𝘀𝗺𝗲𝗻𝘁
+📝 30 MCQs on core Python and how AI agents work
+
+𝗥𝗼𝘂𝗻𝗱 𝟮: 𝗧𝗲𝗰𝗵𝗻𝗶𝗰𝗮𝗹 𝗶𝗻𝘁𝗲𝗿𝘃𝗶𝗲𝘄
+🔹 Describe your current project and justify your technical choices
+
+🔹 Find out why a RAG application is performing worse than before
+
+🔹 Improve the retrieval accuracy of a RAG pipeline
+
+🔹 Explain chunking, embeddings and retrieval, then code them
+
+🔹 Judge the quality of an LLM's answers
+
+🔹 Debug a GenAI application that is already live
+
+𝗥𝗼𝘂𝗻𝗱 𝟯: 𝗧𝗲𝗰𝗵𝗻𝗶𝗰𝗮𝗹 + 𝗺𝗮𝗻𝗮𝗴𝗲𝗿𝗶𝗮𝗹
+
+🔹 Investigate a production system that has become inaccurate
+
+🔹 Work out whether retrieval, the prompt or the model is at fault
+
+🔹 Make an AI agent more dependable
+
+🔹 Explain a technical issue and its fix to a non-technical person
+
+
+## Accenture AI/ML Engineer Interview: What Was Asked (3+ Years Experience)
+
+Preparing for a GenAI or AI Engineer role? These are the questions reportedly asked in an Accenture AI/ML Engineer interview. They cover RAG, Agentic AI, MCP, Python, and production-grade AI systems.
+
+🔹 Round 1: GenAI + Python Fundamentals
+
+1. Walk through your current GenAI project and its end-to-end architecture
+2. What is RAG, and when would you choose it over fine-tuning?
+3 .What are embeddings, and how does semantic search work?
+4 .AI Agent vs Agentic AI: what's the difference?
+5.Explain decorators and generators in Python
+6.What techniques do you use to reduce hallucinations in RAG?
+
+🔹 Round 2: Advanced RAG + Agentic AI
+
+1.Dense vs sparse vs hybrid search
+2.How do you evaluate an LLM-powered application?
+3.What are guardrails, and how do you implement them?
+4.What is Langfuse, and how does it help with LLM observability?
+5.What is MCP, and how does it let agents connect to external tools?
+6.How do you defend enterprise RAG systems against prompt injection?
+7.How would you design a multi-agent system for an enterprise use case?
+8.How would you bring down P95 latency in a RAG application?
+💡 Focus Areas to Prepare
+✅ Python and GenAI fundamentals
+ ✅ Advanced RAG patterns (chunking, reranking, hybrid retrieval)
+ ✅ LangChain and LangGraph
+ ✅ Agentic AI and MCP
+ ✅ LLM evaluation and observability
+ ✅ AI security and guardrails
+ ✅ Scalable enterprise AI system design
+📌 My Advice: Don't memorize answers. Interviewers at this level want to hear why you made a design choice, what the trade-offs were, and how it held up in production. Be ready to back every concept with a real example from your own work.
+If you're preparing for AI Engineer or GenAI Developer roles, I hope this helps. 🙌
+♻️ Repost to help someone in your network
+
+EY Interview Experience: Senior GenAI Engineer (3-6 Years)
+Preparing for a Senior GenAI Engineer interview at EY? A candidate shared their experience covering Python, API development, RAG architecture, Agentic AI and system design 🙌
+(I didn't attend this interview. Credit goes to the candidate who shared it.)
+
+🔹 Round 1: Technical (45 minutes)
+It opened with their current role, team structure, and past projects.
+✅ REST API methods
+✅ FastAPI vs Flask: when to choose each
+✅ How Python decorators work
+✅ Managing API keys and secrets securely
+✅ Authentication and authorization for a GenAI API
+✅ Designing a resume-matching and ranking system
+
+🔹 Round 2: Technical + Behavioral
+✅ LangChain vs LangGraph
+✅ Updating documents in a vector database
+✅ RAG pipeline architecture and evaluation
+✅ Agentic AI implementation and framework selection
+✅ Python coding: remove duplicates from a list
+
+Walmart Agentic AI Engineer Interview Experience
+
+Three rounds. Basic RAG and LangChain knowledge won't cut it. 🎯
+
+It tested whether you can build autonomous AI systems that plan, act, recover from failures and stay safe in production.
+
+🧪 Round 1: Agentic AI and LLM Engineering
+1️⃣ Agent architecture: reasoning, planning, tool execution and observation 🧠
+2️⃣ Traditional RAG vs Agentic RAG 🔎
+3️⃣ Designing multi-agent systems 🤝
+4️⃣ LangGraph: state, conditional edges and checkpoints
+5️⃣ Function calling and MCP 🔌
+6️⃣ Preventing unauthorized agent actions 🔐
+
+💻 Round 2: Python Coding and Agent Implementation
+1️⃣ A Python agent that calls tools and picks its next action 🤖
+2️⃣ Planner, researcher and executor workflows
+3️⃣ State, long-term memory and context windows
+4️⃣ Retries, timeouts and error recovery 🔁
+5️⃣ Evaluating agents beyond LLM accuracy 📊
+
+🏗️ Round 3: Agentic System Design and Production
+1️⃣ An autonomous incident-management system 🚨
+2️⃣ Policy-controlled agents with approvals and audit logs 📋
+3️⃣ Multi-agent supply-chain planning 📦
+4️⃣ Reliable long-running workflows
+5️⃣ Monitoring cost, latency, failures and completion rates 📈
+6️⃣ When traditional ML should replace an LLM agent ⚖️
+
+🧠 What the questions really test: 5 production skills
+
+🔐 Controlled autonomy: scoped permissions, policy checks and human approval before risky actions.
+
+🔁 Failure recovery: timeouts, retries with backoff, fallbacks and checkpoints so a workflow can resume instead of restart.
+
+🧩 Orchestration: explicit state, conditional routing and clear roles for planner, researcher and executor agents.
+
+📊 Agent evaluation: task completion, tool-call accuracy, step efficiency and cost per successful run, not just answer quality.
+
+📈 Observability: traces, audit logs, latency, token spend and failure rates on every run
+.
+⚡ The pattern: every round asked "what happens when the agent fails?" Retries, approvals, audit logs and monitoring mattered more than the prompt. That is what separates a demo from production.
+
+📌 Save this if you're preparing for Agentic AI roles.
+
+
+Here are some realistic questions asked:
+
+🔹 1. Chatbot is giving hallucinated answers. How would you fix it?
+👉 I explained using RAG with trusted data, better chunking, prompt improvements, re-ranking, and fallback responses like “I don’t know” when no relevant context is found.
+
+🔹 2. How would you build an internal document chatbot?
+👉 I discussed document ingestion, embeddings, vector database, secure retrieval, and role-based access for employees.
+
+🔹 3. AI responses are too slow. What would you do?
+👉 I suggested latency analysis, caching, token optimization, streaming responses, and using smaller models for simple tasks.
+
+🔹 4. How do you secure confidential data?
+👉 I mentioned masking PII data, encryption, secure APIs, audit logs, and private deployment for sensitive workloads.
+
+🔹 5. How do you measure Gen AI success?
+👉 Metrics like answer accuracy, relevance, latency, user feedback, adoption rate, and business impact.
+
+🔹 6. How do you reduce AI cost?
+👉 Smart model routing, shorter prompts, caching repeated queries, and using premium models only when required.
+
 
 ## snowflake genai
 
