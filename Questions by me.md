@@ -52,6 +52,57 @@ https://raffeemdai.github.io/REAL_INTERVIEW_BYME/Nestle_NesGPT_NesQuery_Intervie
 https://raffeemdai.github.io/REAL_INTERVIEW_BYME/AskWM_Snowflake_Cortex_Interview_Guide.html
 
 
+## neurealm snowflake cortex interview
+
+NESGPT-- RAG
+
+NES-- TEXTTO SQL
+
+ 
+ SNOWFLAKE -- SMENATIC VIEWS-- STRUCTED DATA 
+ 
+ 2 MTHIDS
+ 
+ STREAM LIT --WITH IN SNOWFLAKE
+ 
+ CORTEXT ANALYST --
+ Bargunan Somasundaram
+ 
+ USER ASK --> NESTGPT-->SNOWFLAKE ANALYST--> SNOWFLAKE SEMATIC VIEW--> RESULTS-->NESGPT-->USER
+ 
+ NESGPT--> RAG 
+ 
+ 
+ USER--> PARSING--> CHNKING-->EMBEDI--> SNOWFLAKE VECTOR 1024 
+ 
+ 
+ BLOB--> SNOWFLAKE STGE--> AI_PRSEDOCUEMNT--> CHUNKING--RECRSIVE_EXTRACT_TEXT-->EMBDED--SNOWFLAKE VECTOR
+ 
+ INC0004567
+ 
+ RAFFEE
+ RAFFF
+ 
+ 
+ SEMATICSERAH
+ 
+ KEY WORD
+ 
+ 1. END TO END FLOW FROM BLOB TO snowflake
+ 
+ 2.INC0004567 when we are searching data we are not getting exact answer 
+ 3. performnace issue  while queryinng data
+ 4. after moved to prod its slow
+ 
+ 5.
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
 
 ## RAG deploymment using azure devops
 
