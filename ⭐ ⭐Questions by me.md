@@ -524,7 +524,100 @@ NES-- TEXTTO SQL
  6. my thought ..can we implemnet sematic caching using redis ? it improves perfomance
  
  
- 
+ # Exact incident number search in Snowflake Cortex RAG
+
+## Problem
+
+### Searching for an incident number such as `INC0004567` in the Cortex RAG application does not return the exact answer.
+
+**Likely cause:** Cortex Search ranks results by relevance (meaning and keywords). An ID has little meaning, so chunks about other incidents can rank high. Ranking alone does not guarantee an exact match.
+
+## Solution
+
+<img width="1965" height="1185" alt="image" src="https://github.com/user-attachments/assets/4bbb8253-0212-4f82-9674-7995dc3866bb" />
+
+Extract incident numbers into their own column, then apply an exact filter when the question contains one.
+
+```mermaid
+flowchart TD
+    subgraph PREP["Step 1: Prepare data (once)"]
+        direction LR
+        A["PDF chunks"] --> B["Extract INC number<br/>with regex"] --> C["Cortex Search<br/>column as attribute"]
+    end
+
+    subgraph RUN["Step 2: Answer a question (every time)"]
+        Q["User question"] --> D{"INC number<br/>in question?"}
+        D -- Yes --> E["Exact filter<br/>only that incident"]
+        D -- No --> F["Normal search<br/>by meaning, no filter"]
+        E --> G["LLM answer"]
+        F --> G
+    end
+
+    PREP --> RUN
+```
+
+### 1. Add the incident number column
+
+A list is used because one chunk can mention several incidents.
+
+```sql
+CREATE OR REPLACE TABLE doc_chunks_v2 AS
+SELECT *, REGEXP_SUBSTR_ALL(UPPER(chunk), 'INC[0-9]{7}') AS incident_nos
+FROM doc_chunks;
+```
+
+### 2. Create the search service with the column as an attribute
+
+```sql
+CREATE CORTEX SEARCH SERVICE incident_search_v2
+  ON chunk
+  ATTRIBUTES incident_nos
+  WAREHOUSE = my_wh
+  TARGET_LAG = '1 day'
+AS SELECT chunk, file_name, incident_nos FROM doc_chunks_v2;
+```
+
+### 3. Search with the filter
+
+```sql
+SELECT PARSE_JSON(SNOWFLAKE.CORTEX.SEARCH_PREVIEW(
+  'incident_search_v2',
+  '{"query": "INC0004567",
+    "columns": ["chunk", "file_name"],
+    "filter": {"@contains": {"incident_nos": "INC0004567"}},
+    "limit": 5}'
+))['results'];
+```
+
+Use `@contains` for a list column. Use `@eq` for a single text column.
+
+### 4. Detect the number in the application
+
+```python
+import re
+
+match = re.search(r"INC\d{7}", question.upper())
+search_filter = (
+    {"@contains": {"incident_nos": match.group()}} if match else None
+)
+```
+
+Pass `search_filter` to the search service only when it is not `None`.
+
+## Points to check
+
+| Situation | What to do |
+|---|---|
+| Only the first chunk of a PDF has the number | If each PDF covers one incident, copy the number to all its chunks |
+| Filter returns no results | Reply "incident not found"; do not fall back to normal search |
+| Only incident details are needed | Query the incidents table: `WHERE incident_number = 'INC0004567'` |
+
+## Before you run it
+
+- Replace `doc_chunks`, `chunk`, `file_name` and `my_wh` with your own names.
+- The pattern assumes `INC` followed by 7 digits.
+- This code has not been run on your data. Test it first.
+
  
  
 
