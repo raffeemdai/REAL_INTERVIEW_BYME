@@ -619,7 +619,176 @@ Pass `search_filter` to the search service only when it is not `None`.
 - This code has not been run on your data. Test it first.
 
  
- 
+ # Cortex RAG latency: interview notes
+
+## Opening
+
+> "Our RAG application has a chat front end, a Python MCP server, Cortex Search and an LLM. When responses became slow, I would first time each step, then fix the biggest delay. I'll explain five common problems."
+
+---
+
+## 1. Too much text goes to the LLM
+
+**Problem:** Answers get slower as chats get longer.
+
+**Explanation:**
+> "In RAG, we send the model the question, the chunks we found and the old chat. The model has to read all of it, so more text takes more time and costs more. At first, chats are short, but in production they become long. So I send fewer chunks, keep only recent messages and stream the answer."
+
+**Solution:** Send fewer and shorter chunks, keep recent history only, and stream the answer.
+
+**Implementation:**
+
+```python
+from snowflake.cortex import complete
+
+def answer(question, results, history):
+    context = "\n\n".join(r["chunk"][:1500] for r in results[:4])
+    recent = "\n".join(history[-4:])
+    prompt = f"Context:\n{context}\nChat:\n{recent}\nQuestion: {question}"
+    return complete("llama3.1-8b", prompt, session=session, stream=True)
+```
+
+---
+
+## 2. Reranking adds time
+
+**Problem:** The search call itself is slow.
+
+**Explanation:**
+> "Cortex Search first finds matching chunks using meaning and keywords. Then a reranker sorts them again to put the best ones on top. This improves the results, but the extra step takes time. I test with it on and off, and turn it off only if the answers stay good."
+
+**Solution:** Reranking is on by default. Turn it off per query, and keep it off only if answers stay good.
+
+**Implementation:**
+
+```python
+results = svc.search(
+    query=question,
+    columns=["chunk"],
+    limit=4,
+    scoring_config={"reranker": "none"},   # remove this line to turn it on
+).results
+```
+
+---
+
+## 3. Slow app or MCP server
+
+**Problem:** It is fast for one user but slow for many.
+
+**Explanation:**
+> "Sometimes Snowflake is fine, but our own server code is slow. If we log in for every question, each user waits for that login. If one search call blocks the server, other users wait in line. So I create the session once and run searches in separate threads."
+
+**Solution:** Create the session once and run the search in a separate thread.
+
+**Implementation:**
+
+```python
+import asyncio
+from mcp.server.fastmcp import FastMCP
+from snowflake.core import Root
+from snowflake.snowpark import Session
+
+mcp = FastMCP("cortex-search")
+
+# config holds your Snowflake connection settings; load it from a secure place
+session = Session.builder.configs(config).create()   # only once
+svc = (Root(session).databases["MY_DB"].schemas["MY_SCHEMA"]
+       .cortex_search_services["incident_search_v2"])
+
+@mcp.tool()
+async def search_docs(question: str) -> list[dict]:
+    """Search incident documents."""
+    resp = await asyncio.to_thread(
+        svc.search, query=question, columns=["chunk"], limit=4)
+    return resp.results
+```
+
+---
+
+## 4. Agent takes too many steps (only if using Cortex Agent)
+
+**Problem:** One question takes a long time.
+
+**Explanation:**
+> "A Cortex Agent does more than one search. It plans, picks a tool, reads the result and may call another tool before answering. Each step adds time, so a simple question can become slow. I give clear instructions, limit tools and results, and set a budget to stop long runs."
+
+**Solution:** Use clear instructions, few tools, few results and a budget to cap long runs.
+
+**Implementation:**
+
+```sql
+CREATE AGENT incident_agent_test
+  FROM SPECIFICATION
+$$
+orchestration:
+  budget:
+    seconds: 30
+    tokens: 16000
+instructions:
+  orchestration: "Use incident_search once for incident questions."
+tools:
+  - tool_spec:
+      type: "cortex_search"
+      name: "incident_search"
+      description: "Searches incident documents"
+tool_resources:
+  incident_search:
+    search_service: "MY_DB.MY_SCHEMA.incident_search_v2"
+    max_results: "4"
+$$;
+```
+
+---
+
+## 5. Poor chunking and duplicate data
+
+**Problem:** Search returns long or repeated text.
+
+**Explanation:**
+> "Chunking means cutting documents into small pieces. If pieces are too big, we send unwanted text to the model, and if too small, one answer needs many pieces. Duplicate documents return the same text again and again. So I remove duplicates, choose a moderate chunk size and rebuild the search service."
+
+**Solution:** Remove duplicates, use moderate chunks with small overlap, and rebuild the service.
+
+**Implementation:**
+
+```sql
+CREATE TABLE doc_chunks_v3 AS
+WITH clean AS (
+    SELECT file_name, text FROM docs
+    QUALIFY ROW_NUMBER() OVER (PARTITION BY text ORDER BY file_name) = 1
+)
+SELECT file_name,
+       c.value::STRING AS chunk,
+       REGEXP_SUBSTR_ALL(UPPER(c.value::STRING), 'INC[0-9]{7}') AS incident_nos
+FROM clean,
+     LATERAL FLATTEN(input => SNOWFLAKE.CORTEX.SPLIT_TEXT_RECURSIVE_CHARACTER(
+         text, 'none', 1500, 200)) c;
+
+CREATE CORTEX SEARCH SERVICE incident_search_v3
+  ON chunk
+  ATTRIBUTES incident_nos
+  WAREHOUSE = search_index_wh
+  TARGET_LAG = '1 hour'
+AS SELECT chunk, file_name, incident_nos FROM doc_chunks_v3;
+```
+
+If a chunk without an incident number should take it from its document, extend the extraction step for that. After testing, point the application to `incident_search_v3`.
+
+---
+
+## Closing
+
+> "I change one thing at a time and compare speed and answer quality before and after. I keep logging each step, so we notice slowness early."
+
+---
+
+**Before you use these notes**
+
+- The code is simplified and has not been run on your account. Replace the database, schema, table and warehouse names.
+- Say "I did" only for work you have really done; otherwise say "I would".
+- If you do not use Cortex Agent, say so and treat problem 4 as extra knowledge.
+
 
 
 ## RAG deploymment using azure devops
