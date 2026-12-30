@@ -38,6 +38,12 @@ https://raffeemdai.github.io/REAL_INTERVIEW_BYME/AskWM_Snowflake_Cortex_Intervie
 
 https://raffeemdai.github.io/REAL_INTERVIEW_BYME/Nestle_NesGPT_NesQuery_Interview_Guide.html
 
+## snowflake cortex training by sachin mittal and vishal koushal videos google drive  :
+
+https://drive.google.com/drive/folders/1XC-Sg7ANpUP8XdOOBJdwo1UTGKnNwjb5
+
+----
+
 ### genai interview questions  Cognizant 
 Interview Questions cognizant
 
