@@ -34,6 +34,9 @@ source : https://www.youtube.com/watch?v=5yGrf1SStWc&list=PLVd0aIUhoB2Q&index=3
 
 https://raffeemdai.github.io/REAL_INTERVIEW_BYME/RAG_production_monitoring.html
 
+https://raffeemdai.github.io/REAL_INTERVIEW_BYME/AskWM_Snowflake_Cortex_Interview_Guide.html
+
+https://raffeemdai.github.io/REAL_INTERVIEW_BYME/Nestle_NesGPT_NesQuery_Interview_Guide.html
 
 ### genai interview questions  Cognizant 
 Interview Questions cognizant
