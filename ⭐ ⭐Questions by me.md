@@ -1176,3 +1176,7 @@ We developed our RAG application using Python, FastAPI and LangChain. We maintai
 After successful testing, we build a Docker image and push it to Azure Container Registry. The CD pipeline deploys the image to Azure App Service or AKS.
 
 Our application connects to Azure AI Search for vector retrieval and Azure OpenAI for response generation. We use Azure Key Vault for secrets and Application Insights for monitoring.
+
+<img width="2957" height="1595" alt="image" src="https://github.com/user-attachments/assets/d76eb13e-83a2-4fff-8172-4b65227b8500" />
+
+<img width="2457" height="1665" alt="image" src="https://github.com/user-attachments/assets/4ff956e0-2100-4d7e-8d94-35bc716d31d8" />
